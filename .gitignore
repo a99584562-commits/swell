@@ -1,0 +1,8 @@
+.DS_Store
+._*
+*.app/
+*.zip
+*.mp4
+*.dSYM/
+*.o
+PROJECT_CONTEXT.md
