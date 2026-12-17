@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#062633">
+<meta name="description" content="Сёрфинг в бухте на закате. Пять волн, четыре доски и длинные трубы. Играйте в Swell прямо в браузере.">
+<title>Swell · Бухта на закате</title>
+<link rel="icon" href="sun.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="load">
+<canvas id="sea" aria-label="Сёрфинг"></canvas>
+<main>
+<section id="load"><img src="sun.svg" alt=""><h1>SWELL</h1><p id="status">Загружаем бухту…</p>
+<a hidden href="https://github.com/a99584562-commits/swell/releases/latest">Версия для Mac ↗</a>
+<noscript>Для запуска игры включите JavaScript.</noscript></section>
+<section id="home" hidden>
+<header><strong><img src="sun.svg" alt="">Бухта на закате</strong>
+<nav><button data-show="gear">Снаряжение</button><button data-show="guide">Управление</button><button data-show="settings">Настройки</button>
+<button id="sound" class="round" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M1 8h5l6-5v18l-6-5H1Z"/><path id="on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path id="off" d="m16 9 6 6m-6 0 6-6"/></svg></button></nav>
+</header>
+<div id="hero"><h1>SWELL</h1><h2 id="name"></h2><p id="summary"></p>
+<div class="row"><button id="start" class="primary">Выйти на воду <span>→</span></button><strong id="best"></strong></div></div>
+<footer><div class="row"><small>Стартовая волна</small><b class="keyboard">← &nbsp; → &nbsp; Выбрать волну</b></div><div id="waves"></div></footer>
+</section>
+<section id="gear" class="panel" hidden>
+<h2>Снаряжение</h2><small>Костюм</small><div class="choices" id="suits"></div>
+<small>Доска</small><div class="choices" id="boards"></div>
+<p id="spec"></p><div class="row"><button class="primary back">Готово</button><button id="rotate">Сменить ракурс ↻</button></div>
+</section>
+<section id="guide" class="panel" hidden>
+<h2>Управление</h2>
+<p>Держи W с начала заплыва. Когда волна подхватит доску, нажми пробел по жёлтой подсказке.</p>
+<dl>
+<dt>W / S</dt><dd>Грести / пропустить волну. В стойке переноси вес на нос или хвост.</dd>
+<dt>A / D</dt><dd>К гребню / вниз по склону. Поворачивай короткими нажатиями.</dd>
+<dt>Пробел</dt><dd>Встать, присесть в трубе. На гребне отпусти для прыжка.</dd>
+<dt>G / B / X</dt><dd>Передний и задний грэб в воздухе, снэп в повороте.</dd>
+<dt>Q / E</dt><dd>Оглядеться / выйти за открытый гребень.</dd>
+<dt>W → пробел</dt><dd>Всплыть, подплыть к доске и забраться на неё.</dd>
+<dt>C / H / M / F</dt><dd>Камера, интерфейс, звук, полный экран.</dd>
+<dt>Esc / R</dt><dd>Пауза / начать сессию заново.</dd>
+</dl><button class="primary back">Понятно</button></section>
+<section id="settings" class="panel" hidden>
+<h2>Настройки</h2>
+<div id="prefs"></div>
+<button id="full">На весь экран</button>
+<button class="primary back">Готово</button>
+</section>
+<section id="pause" class="panel" hidden>
+<small>Сессия на паузе</small><h2 id="result"></h2><p id="stats"></p>
+<button id="resume" class="primary">Продолжить <span>→</span></button>
+<button data-show="guide">Управление</button><button data-show="settings">Настройки</button>
+<button id="restart">Начать заново</button><button id="quit">В главное меню</button></section>
+<section id="ride" hidden>
+<div id="meters" class="glass"><b id="profile"></b><span id="speed"></span><span id="distance"></span><span id="points"></span></div>
+<nav><button class="touch" id="camera">Вид</button><button id="stop" class="round" aria-label="Пауза">Ⅱ</button></nav>
+<div id="callout"><strong id="trick"></strong><div id="hint" class="glass"></div></div>
+<div class="touch" id="pad">
+<div><button data-key="KeyQ">Обзор</button><button data-key="KeyE">Выход</button></div>
+<div><button data-key="KeyA">←</button><button data-key="KeyD">→</button></div></div>
+<div class="touch" id="actions">
+<div id="stunts"><button data-key="KeyG">Грэб</button><button data-key="KeyB">Хвост</button><button data-key="KeyX">Снэп</button></div>
+<div><button data-key="Space" id="jump">Встать</button></div>
+<div><button data-key="KeyS" id="brake">Пропуск</button><button class="primary" data-key="KeyW" id="paddle">Грести</button></div></div>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>

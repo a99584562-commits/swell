@@ -1,5 +1,9 @@
 #pragma once
+#ifdef __wasm__
+#include "web/vector.hpp"
+#else
 #include <simd/simd.h>
+#endif
 #include <cmath>
 #include <algorithm>
 #include <vector>
